@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+
+    <title>web amir</title>
+    <!--meta tag-->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--style-->
+    <style>
+        /* Vazir font */
+@font-face {
+    font-family: "Vazir";
+    src: url("font/vazir/Vazirmatn-Regular.ttf") format("tff"),
+        url("font/vazir/Vazirmatn-Regular.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* iranSans font */
+@font-face {
+    font-family: "IranSans";
+    src: url("font/iranSans/Sans-a4fran3.ttf") format("tff"),
+        url("font/iranSans/Sans-a4fran3.woff") format("woff");
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* yekan font */
+@font-face {
+    font-family: "Yekan";
+    src: url("font/yekan/Yekan.ttf") format("tff"),
+        url("font/yekan/Yekan.woff") format("woff"),
+        url("font/yekan/Yekan.eot") format("eot");
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Shabnam font */
+@font-face {
+    font-family: "Shabnam";
+    src: url("font/Shabnam/Shabnam.ttf") format("tff"),
+        url("font/Shabnam/Shabnam.woff") format("woff"),
+        url("font/Shabnam/Shabnam.woff2") format("woff2"),
+        url("font/Shabnam/Shabnam.eot") format("eot");
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Sahel font */
+@font-face {
+    font-family: "Sahel";
+    src: url("font/Sahel/Roya.html") format("tff"),
+        url("font/Sahel/Sahel.woff") format("woff"),
+        url("font/Sahel/Sahel.woff2") format("woff2"),
+        url("font/Sahel/Sahel.eot") format("eot");
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Tanha font */
+@font-face {
+    font-family: "Tanha";
+    src: url("font/Tanha/Tanha.ttf") format("tff"),
+        url("font/Tanha/Tanha.woff") format("woff"),
+        url("font/Tanha/Tanha.woff2") format("woff2"),
+        url("font/Tanha/Tanha.eot") format("eot");
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --font: "Vazir";
+
+    --one-color: #FFCC00;
+    --tow-color: #000;
+    --bg-body: #f2f2f2;
+    --bg-div: #fff;
+    --text-color: #000;
+}
+
+body {
+    background-color: var(--bg-body) !important;
+    background-image: url("photo/background.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+::-webkit-scrollbar {
+    width: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--one-color);
+    opacity: 0.7;
+    margin: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--tow-color);
+}
+
+p,
+span,
+a,
+li,
+button,
+label,
+input,
+textarea {
+    font-family: var(--font) !important;
+    color: var(--text-color);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font) !important;
+    font-weight: bold !important;
+    color: var(--text-color) !important;
+}
+
+h1 {
+    font-size: 30px !important;
+}
+
+h2 {
+    font-size: 24px !important;
+}
+
+h3 {
+    font-size: 20px !important;
+}
+
+ul {
+    margin: 0px !important;
+}
+
+b {
+    color: var(--one-color);
+}
+
+.page-child {
+    background-color: var(--bg-div);
+    width: 100%;
+    height: auto;
+    border-radius: 7px;
+    padding: 15px;
+    display: none;
+    opacity: 0;
+    transition: all 1s !important;
+}
+
+.active {
+    display: block;
+    opacity: 1;
+}
+
+::selection {
+    color: var(--one-color);
+    background: var(--bg-div);
+}
+
+
+@media screen and (min-width: 770px) {
+    #typing-text-p {
+        color: white !important;
+    }
+
+    .div-about-me {
+        position: absolute;
+        top: 25%;
+        right: 30px;
+        width: 50%;
+    }
+}
+
+@media screen and (max-width: 320px) {
+    .name div h1 {
+        font-size: 24px !important;
+    }
+
+    .div-resume-link .resume-link {
+        font-size: 14px !important;
+    }
+
+    .counter {
+        font-size: 35px !important;
+    }
+	.div-button-sidebar button svg{
+        width: 20px !important;
+        height: 20px !important;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    section {
+        opacity: 1 !important;
+    }
+}
+
+
+
+
+/*** sidebar - ساید بار ***/
+.sidebar {
+    width: 100%;
+    height: auto;
+}
+
+/* img - عکس */
+.img-div {
+    opacity: 0;
+    transform: translateY(-40px);
+    animation: fadeInTop 1s ease-out forwards;
+    text-align: center;
+}
+
+.img-div img {
+    border-top: 3px solid var(--one-color);
+    border-radius: 10px;
+    margin-top: 4px;
+    box-shadow: 0px 5px 20px -5px #808080;
+    width: 95%;
+    transition: 0.5s all;
+}
+
+.img-div img:hover {
+    transform: scale(1.03);
+    box-shadow: 0px 0px 10px -3px #999;
+}
+
+
+/* navbar - منو */
+.navbar-div {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeInTop 1s ease-out forwards;
+    background-color: var(--bg-div);
+    border-radius: 10px;
+    padding: 5px 10px;
+    transition: all 1s !important;
+
+}
+
+.div-menu {
+    border-bottom: 2px solid var(--bg-body);
+    border-right: 1px solid var(--bg-body);
+    padding: 7px 9px;
+    border-radius: 7px;
+    margin-bottom: 7px !important;
+}
+
+.navbar-div div {
+    margin-bottom: 15px;
+    transition: all 0.4s;
+    cursor: pointer;
+}
+
+.navbar-div ul {
+    padding: 10px 0px;
+}
+
+.navbar-div li {
+    list-style: none;
+    font-size: 18px;
+    margin: 0px 10px;
+}
+
+.navbar-div div:hover svg {
+    color: var(--tow-color);
+    background-color: var(--one-color);
+    transform: scale(1.1);
+}
+
+.active-menu {
+    background: var(--text-color);
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+}
+
+.active-menu li {
+    color: var(--bg-div);
+}
+
+.active-menu svg {
+    transform: scale(1.1);
+}
+
+.first-child-li {
+    margin-bottom: 0px !important;
+}
+
+.navbar-div svg {
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+    width: 16px;
+    height: 16px;
+    background-color: var(--one-color);
+    padding: 5px;
+    border-radius: 5px;
+    transition: all 0.4s;
+    color: var(--tow-color);
+}
+
+/* setting - تنظیمات */
+.setting-div {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeInTop 1s ease-out forwards;
+    background-color: var(--bg-div);
+    border-radius: 10px;
+    transition: all 1s !important;
+}
+
+.setting-div ul {
+    padding: 9px 0px;
+}
+
+.setting-div li {
+    list-style: none;
+    cursor: pointer;
+    font-size: 18px;
+    margin: 0px 10px;
+}
+
+.setting-div svg:not(.down-up-d) {
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+    background-color: var(--one-color);
+    color: var(--tow-color);
+    padding: 5px;
+    border-radius: 5px;
+    transition: all 0.4s;
+}
+
+.accordion-flush {
+    padding: 2px 19px;
+}
+
+.setting-div div p {
+    margin: 0px;
+    font-size: 17px;
+}
+
+.button-color-style {
+    padding: 12px;
+    border-radius: 5px;
+    border: none;
+}
+
+.setting-div div select {
+    width: 100%;
+    border: 0px;
+    background: #f2f2f2;
+    padding: 2px;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.setting-div div select option p {
+    background: red;
+}
+
+.night {
+    color: var(--tow-color);
+    background-color: var(--one-color);
+    padding: 10px !important;
+    border-radius: 5px;
+}
+
+.RTL-E {
+    color: var(--tow-color);
+    background-color: var(--one-color);
+    padding: 5px;
+    border-radius: 5px;
+    border: none;
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+}
+
+.accordion-button:not(.collapsed) {
+    color: var(--tow-color) !important;
+    background-color: var(--bg-div) !important;
+}
+
+.accordion-button {
+    padding: 7px 0px !important;
+}
+
+.orange {
+    background-color: #FFCC00;
+}
+
+.red {
+    background-color: #FF0000;
+}
+
+.blue {
+    background-color: #00CCFF;
+}
+
+.green {
+    background-color: #33CC66;
+}
+
+.gold {
+    background-color: #F2BE5B;
+}
+
+.pink {
+    background-color: #FF9999;
+}
+
+.purple {
+    background-color: #CC3399;
+}
+
+.brown {
+    background-color: #996633;
+}
+
+.custom-color {
+    border: none;
+    width: 32px;
+    height: 25px;
+    margin: 0px 10px;
+}
+
+.div-custom-color p {
+    width: 70%;
+    font-size: 15px !important;
+}
+
+.down-up-d {
+    color: var(--text-color);
+    padding: 5px;
+}
+
+.div-color {
+    padding: 12px !important;
+    border-bottom: 2px dotted var(--bg-body);
+}
+
+.dropdown-menu-end li button {
+    text-align: right;
+}
+
+.setting-div-blog {
+    position: fixed;
+    top: 80px;
+    right: 0px;
+    box-shadow: 0px 0px 15px 2px var(--bg-body);
+    border-radius: 7px 0px 0px 7px;
+}
+
+
+/* sidebar-mobile - ساید بار موبایل */
+.sidebar-mobile {
+    margin: 0px !important;
+    z-index: 99;
+    position: fixed;
+    top: 0px;
+    opacity: 0;
+    width: 70%;
+    height: 100%;
+    background-color: var(--bg-div);
+    overflow-y: scroll;
+    transition: all 0.5s !important;
+    overflow-x: hidden;
+    transform: translateX(100%);
+}
+
+.sidebar-mobileLtr {
+    transform: translateX(-100%);
+}
+
+.div-sidebar-mobile {
+    height: 100%;
+    margin: 0px;
+}
+
+.div-sidebar-mobile .img-div img {
+    width: 75%;
+    margin: 10px auto;
+    display: block;
+}
+
+.div-button-sidebar {
+    position: fixed;
+    bottom: 40px;
+    left: 20px;
+    z-index: 999;
+}
+
+.div-button-sidebar-active {
+    position: fixed;
+    bottom: 40px;
+    right: 20px;
+    z-index: 999;
+}
+
+
+.div-button-sidebar button {
+    background-color: rgba(0, 0, 0, 0);
+    padding: 0px;
+    border: none;
+}
+
+.div-button-sidebar button svg {
+    width: 30px;
+    height: 30px;
+    background-color: var(--one-color);
+    padding: 12px;
+    border-radius: 10px;
+    transition: all 0.4s;
+    color: var(--tow-color);
+    box-shadow: 0px 0px 15px 2px var(--bg-body);
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+}
+
+.active-sidebar {
+    width: 70% !important;
+    transform: translateX(0);
+    opacity: 1;
+}
+
+
+/* header - سربرگ */
+.header {
+    opacity: 0;
+    transform: translateY(-40px);
+    animation: fadeInTop 1s ease-out forwards;
+    background-color: var(--bg-div);
+    width: 100%;
+    height: auto;
+    border-radius: 7px;
+    border-top: 3px solid var(--one-color);
+    padding: 10px;
+    transition: all 1s !important;
+}
+
+@keyframes fadeInTop {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.name {
+    width: 50%;
+}
+
+.name H1 {
+    display: inline;
+}
+
+.name span {
+    background-color: var(--one-color);
+    opacity: 0.7;
+    padding: 1px 7px;
+    border-radius: 5px;
+    font-size: 14px;
+    margin: 0px 10px;
+    color: var(--tow-color);
+}
+
+.div-resume-link {
+    text-align: left;
+}
+
+.resume-link {
+    text-decoration: none;
+    color: var(--tow-color);
+    background-color: var(--one-color);
+    text-align: end;
+    padding: 5px 12px;
+    border-radius: 5px;
+    margin: 0px;
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+}
+
+.network {
+    width: 50%;
+    align-self: self-end;
+}
+
+.icon-instagram {
+    background-color: #ea0c5f;
+    padding: 5px;
+    border-radius: 5px;
+    color: white;
+    width: 16px;
+    height: 16px;
+    margin: 0px 2px;
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+
+
+}
+
+.icon-facebook {
+    background-color: #3b5998;
+    padding: 5px;
+    border-radius: 5px;
+    color: white;
+    width: 16px;
+    height: 16px;
+    margin: 0px 2px;
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+
+}
+
+.icon-twitter {
+    background-color: #32CCFE;
+    padding: 5px;
+    border-radius: 5px;
+    color: white;
+    width: 16px;
+    height: 16px;
+    margin: 0px 2px;
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+
+}
+
+.icon-pinterest {
+    background-color: #BD081B;
+    padding: 5px;
+    border-radius: 5px;
+    color: white;
+    width: 16px;
+    height: 16px;
+    margin: 0px 2px;
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+}
+
+
+/* about me - درباره من */
+.page {
+    width: 100%;
+    padding: 0px !important;
+}
+
+.div-background-image img {
+    width: 100%;
+}
+
+.row-background-image {
+    position: relative;
+}
+
+.about-me {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeInTop 1s ease-out forwards;
+}
+
+.about li {
+    list-style: none;
+    padding: 7px 0px;
+}
+
+.about ul {
+    padding: 0px;
+}
+
+.about span {
+    padding: 0px 3px;
+    color: #999 !important;
+}
+
+.about-number svg {
+    font-size: 30px;
+    background: var(--one-color);
+    color: var(--tow-color);
+    padding: 12px;
+    border-radius: 10px;
+    width: 25px;
+    height: 25px;
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+    transition: 0.5s all;
+}
+
+.about-number svg:hover {
+    transform: scale(1.05);
+}
+
+.about-number span {
+    font-size: 42px;
+    font-weight: bold;
+    padding: 0px 15px;
+}
+
+#typing-text {
+    color: var(--one-color) !important;
+    text-shadow: 1px 1px 1px var(--tow-color);
+}
+
+#typing-text-p {
+    color: var(--text-color);
+}
+
+.call-me {
+    text-decoration: none;
+    color: var(--tow-color);
+    background-color: var(--one-color);
+    text-align: end;
+    padding: 5px 12px;
+    border-radius: 5px;
+    margin: 0px;
+    opacity: 0.8;
+    transition: 0.5s all;
+}
+
+.call-me:hover {
+    opacity: 1;
+}
+
+
+/* my resume - رزومه من */
+.div-resume,
+.div-serviec,
+.div-opinion {
+    background-color: var(--bg-body);
+    padding: 17px 10px;
+    border-radius: 10px;
+    border-right: 3px solid var(--one-color);
+}
+
+.div-resume h3 {
+    margin-bottom: 3px;
+}
+
+.div-resume span {
+    background-color: var(--one-color);
+    opacity: 0.7;
+    padding: 2px 5px;
+    padding-bottom: 0px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--tow-color);
+}
+
+.div-resume p {
+    margin-top: 10px;
+    margin-bottom: 0px;
+}
+
+.div-meter {
+    background-color: var(--bg-body);
+    border-radius: 4px;
+}
+
+.div-meter div {
+    height: 10px;
+    background-color: var(--one-color);
+    border-radius: 4px;
+    padding: 0px;
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+}
+
+.Skill h6 {
+    display: inline-block;
+    width: 49%;
+}
+
+.Skill span {
+    text-align: left;
+    display: inline-block;
+    width: 49%;
+}
+
+
+/* service - خدمات */
+.div-service p {
+    margin: 0px 7px;
+}
+
+.div-service img {
+    width: 80%;
+}
+
+.div-service svg {
+    width: 100%;
+    height: 80%;
+    text-align: center;
+    display: block;
+}
+
+.Customer img {
+    max-width: 100%;
+    padding: 20px;
+    transition: all 0.4s;
+}
+
+.Customer img:hover {
+    transform: scale(1.1);
+}
+
+.div-opinion {
+    border: none;
+    border-top: 3px solid var(--one-color);
+    position: relative;
+}
+
+.div-suer-photo {
+    position: absolute;
+    top: -55px;
+    right: 5%;
+    width: 90%;
+}
+
+.div-suer-photo img {
+    width: 70px;
+    border-radius: 7px;
+    border-top: 3px solid var(--one-color)
+}
+
+.div-suer-photo span {
+    font-weight: bold;
+    margin: 0px 7px;
+    font-size: 20px;
+}
+
+.div-opinion p {
+    margin: 0px;
+    padding-top: 10px;
+}
+
+
+/* project - نمونه کارها */
+.project-div {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 0px !important;
+    cursor: pointer;
+}
+
+.project-div img {
+    border-radius: 7px;
+}
+
+.project-div p {
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    margin: 0px;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--one-color);
+    opacity: 0;
+    transition: all 0.5s;
+}
+
+.project-div span {
+    color: var(--tow-color);
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--one-color);
+    opacity: 0.7;
+    padding: 1px 7px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.project-div div {
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    border-radius: 7px;
+    position: absolute;
+    top: 0%;
+    right: 0%;
+    opacity: 0;
+    padding: 0px !important;
+    transition: all 0.5s;
+}
+
+.project-div:hover div {
+    opacity: 0.6;
+}
+
+.project-div:hover p {
+    opacity: 1;
+}
+
+.modal-header {
+    background-color: var(--bg-body);
+}
+
+.modal-body {
+    background-color: var(--bg-div);
+}
+
+.modal-footer {
+    background-color: var(--bg-body) !important;
+}
+
+.modal-body img {
+    border-radius: 7px;
+    width: 100%;
+}
+
+.modal-body ul {
+    padding: 0px;
+}
+
+.modal-body li {
+    list-style: none;
+    font-weight: bold;
+}
+
+.modal-body li span {
+    font-weight: normal;
+}
+
+.modal-body li a {
+    color: var(--one-color);
+    text-decoration: none;
+}
+
+.modal-body button {
+    background-color: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    opacity: 0.9;
+    padding: 7px 15px;
+    transition: all 0.5s;
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+}
+
+.modal-body button:hover {
+    opacity: 1;
+}
+
+.modal-footer a button {
+    background-color: var(--one-color);
+    border: none;
+    color: var(--tow-color);
+    opacity: 0.8;
+    transition: all 0.5s;
+    padding: 7px 16px;
+    border-radius: 7px;
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+}
+
+.modal-footer a button:hover {
+    opacity: 1;
+}
+
+
+/* blog - مقالات */
+.blog-div {
+    padding: 0px !important;
+}
+
+.div-content {
+    background-color: var(--bg-body);
+    border-radius: 7px;
+    position: relative;
+}
+
+.div-content a {
+    text-decoration: none;
+    color: black;
+}
+
+.div-content img {
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+}
+
+.div-content div {
+    padding: 12px;
+}
+
+.date {
+    color: var(--tow-color);
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--one-color);
+    opacity: 0.7;
+    padding: 1px 7px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.div-content div span {
+    font-size: 13px;
+}
+
+.blog-content {
+    background-color: var(--bg-div);
+    width: 100%;
+    height: auto;
+    border-radius: 7px;
+    padding: 10px;
+}
+
+.blog-content .div-img-blog img {
+    display: block;
+    margin: 0px auto;
+    border-radius: 7px;
+    max-width: 100%;
+}
+
+.div-blog-h1 {
+    text-align: center;
+    margin-top: -20px !important;
+}
+
+.div-blog-h1 h1 {
+    display: inline;
+    background-color: var(--one-color);
+    padding: 3px 30px;
+    border-radius: 7px;
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+    color: var(--tow-color) !important;
+}
+
+.about-blog {
+    color: #999;
+}
+
+.div-about-blog {
+    margin-top: 20px;
+}
+
+.blog-content h2 {
+    border-right: 3px solid var(--one-color);
+    padding-right: 10px;
+    margin-top: 40px;
+}
+
+.Response {
+    font-size: 12px;
+    text-decoration: none;
+    color: #999;
+}
+
+.Response:hover {
+    color: var(--one-color);
+}
+
+.Response-div {
+    margin-top: 20px;
+    padding-right: 50px;
+}
+
+.Response-div-img img {
+    width: 60px;
+    border-radius: 7px;
+    border-top: 3px solid var(--one-color)
+}
+
+.Response-div-img span {
+    font-weight: bold;
+    padding-right: 7px;
+}
+
+.div-blog-Opinion input {
+    border: none;
+    background-color: var(--bg-body);
+    padding: 7px;
+    margin: 5px;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.div-blog-Opinion textarea {
+    border: none;
+    background-color: var(--bg-body);
+    padding: 7px;
+    margin: 5px;
+    border-radius: 5px;
+    width: 100%;
+    height: 90%;
+}
+
+.div-blog-submit button {
+    background-color: var(--one-color);
+    border: none;
+    color: var(--tow-color);
+    transition: all 0.5s;
+    padding: 7px 16px;
+    border-radius: 7px;
+    margin: 5px;
+    box-shadow: inset -0.25rem -0.25rem 0.3125rem rgba(0, 0, 0, 0.1), inset 0.25rem 0.25rem 0.3125rem rgba(255, 255, 255, 0.23);
+}
+
+
+
+/* call - تماس با من */
+.div-call-form input {
+    border: none;
+    background-color: var(--bg-body);
+    padding: 7px;
+    margin: 5px;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.div-call-form textarea {
+    border: none;
+    background-color: var(--bg-body);
+    padding: 7px;
+    margin: 5px;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.div-call-list ul {
+    padding: 0px;
+}
+
+.div-call-list li {
+    list-style: none;
+    padding: 9px 0px;
+}
+
+.div-call-list li span {
+    padding: 0px 3px;
+    color: #999;
+}
+    </style>
+    <!--bootstrap css-->
+    <link href="bootstrap-5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <!--fontawesome css-->
+    <link href="fontawesome/css/all.min.css" rel="stylesheet">
+
+</head>
+
+
+<body dir="rtl">
+    <section class="container mt-4 mb-4">
+        <div class="row">
+
+            <!----sidebar / سایدبار---->
+            <div class="sidebar d-none d-md-block col-md-2 m-2 p-0">
+
+                <!--img / عکس-->
+
+                <!--navbar / نوار ناوبری-->
+                <div class="navbar-div mb-3">
+                    <div class="img-div mb-3">
+                        <img src="photo/user.jpg" width="100%">
+                    </div>
+
+                    <ul>
+
+                        <div class="d-flex div-menu active-menu" onclick="activePage('#about')">
+                            <i class="fa fa-user"></i>
+                            <li> درباره من </li>
+                        </div>
+
+                        <div class="d-flex div-menu" onclick="activePage('#resume')">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <li> رزومه من </li>
+                        </div>
+
+                        <div class="d-flex div-menu" onclick="activePage('#service')">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <li> خدمات </li>
+                        </div>
+
+                        <div class="d-flex div-menu" onclick="activePage('#project')">
+                            <i class="fa-solid fa-cubes-stacked"></i>
+                            <li> نمونه کارها </li>
+                        </div>
+
+                        <div class="d-flex div-menu" onclick="activePage('#blog')">
+                            <i class="fa-solid fa-file-pen"></i>
+                            <li> وبلاگ </li>
+                        </div>
+
+                        <div class="d-flex first-child-li div-menu" onclick="activePage('#call')">
+                            <i class="fa-solid fa-phone-volume"></i>
+                            <li> تماس با من </li>
+                        </div>
+
+                    </ul>
+                </div>
+
+                <!----setting / تنظیمات---->
+                <div class="setting-div">
+
+                    <ul>
+
+                        <div class="accordion accordion-flush" id="accordionFlushExample">
+                            <div class="d-flex collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#flush-collapseOne">
+                                <div>
+                                    <i class="fa fa-gear"></i>
+                                </div>
+                                <li> تنظیمات </li>
+                                <i class="fa-solid fa-angle-down down-up-d"></i>
+                            </div>
+                        </div>
+
+                        <!--color / رنگ-->
+                        <div id="flush-collapseOne" class="accordion-collapse collapse"
+                            data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex accordion-body div-color">
+                                <li>
+                                    <p> رنگ های آماده </p>
+                                    <button class="button-color-style orange" value="orange"> </button>
+                                    <button class="button-color-style pink" value="pink"> </button>
+                                    <button class="button-color-style purple" value="purple"> </button>
+                                    <button class="button-color-style gold" value="gold"> </button>
+                                    <button class="button-color-style brown" value="brown"> </button>
+                                    <button class="button-color-style red" value="red"> </button>
+                                    <button class="button-color-style blue" value="blue"> </button>
+                                    <button class="button-color-style green" value="green"> </button>
+                                </li>
+                            </div>
+
+
+                            <div class="d-flex accordion-body div-color">
+                                <li>
+                                    <p> تنظیم دستی رنگ </p>
+                                    <div class="d-flex mt-2 div-custom-color">
+                                        <p> رنگ اصلی </p>
+                                        <input type="color" oninput="getColorCodeOne(this.value)" class="custom-color">
+                                    </div>
+                                    <div class="d-flex mt-2 div-custom-color">
+                                        <p> رنگ فرعی </p>
+                                        <input type="color" oninput="getColorCodeTwo(this.value)" class="custom-color">
+                                    </div>
+                                </li>
+                            </div>
+
+                            <!--font / فونت-->
+                            <div class="accordion-body div-color">
+
+                                <div class="dropdown">
+                                    <button class="btn btn-secondary dropdown-toggle" type="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                        انتخاب فونت
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li><button class="dropdown-item" value="vazir" style="font-family: 'Vazir';">
+                                                وزیر </button></li>
+                                        <li><button class="dropdown-item" value="IranSans"
+                                                style="font-family: 'IranSans';"> ایران سنس </button></li>
+                                        <li><button class="dropdown-item" value="Shabnam"
+                                                style="font-family: 'Shabnam';"> شبنم </button></li>
+                                        <li><button class="dropdown-item" value="Sahel" style="font-family: 'Sahel';">
+                                                ساحل </button></li>
+                                        <li><button class="dropdown-item" value="yekan" style="font-family: 'Yekan';">
+                                                یکان </button></li>
+                                        <li><button class="dropdown-item" value="Tanha" style="font-family: 'Tanha';">
+                                                تنها </button></li>
+                                    </ul>
+                                </div>
+
+                            </div>
+
+                            <!--RTL - right / راست چین - شب و روز-->
+                            <div class="mt-3 accordion-body">
+                                <li>
+                                    <div class="d-flex">
+                                        <div class="p-1 div-night">
+                                            <i class="fa fa-adjust night"></i>
+                                        </div>
+
+                                        <div class="p-1">
+                                            <button class="RTL-E"> LTR </button>
+                                        </div>
+                                    </div>
+                                </li>
+                            </div>
+
+                        </div>
+                    </ul>
+                </div>
+            </div>
+
+
+
+            <!--page / صفحه -->
+            <div class="page col m-2">
+
+
+                <!--header / سربرگ-->
+                <div class="header mb-3">
+                    <div class="row">
+
+                        <div class="col-12 col-lg-6 mb-3 mb-lg-0 name d-flex">
+                            <div>
+                                <h1>امیرحسین جواهری</h1>
+                            </div>
+                            <div>
+                                <span> برنامه نویس وب </span>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 network">
+                            <div class="row">
+                                <div class="col-7">
+                                    <a href="#"><i class="fa-brands fa-instagram icon-instagram"></i></a>
+                                    <a href="#"><i class="fa-brands fa-facebook-f icon-facebook"></i></a>
+                                    <a href="#"><i class="fa-brands fa-twitter icon-twitter"></i></a>
+                                    <a href="#"><i class="fa-brands fa-pinterest-p icon-pinterest"></i></a>
+
+                                </div>
+                                <div class="col-5 div-resume-link Rtl-Ltr">
+                                    <a href="#" class="resume-link"> دانلود </a>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!--about me / درباره من-->
+                <div class="about-me page-child active" id="about">
+
+                    <div class="row row-background-image">
+                        <div class="col-12 div-background-image">
+                            <img src="photo/bg-image.jpg" alt="#">
+                            
+                            <div class="div-about-me mt-4 mt-md-0">
+                                <h2> <span id="fixed-word"> </span> <span id="typing-text"> </span> </h2>
+                                <p id="typing-text-p"> این رزومه توسط امیرحسین جواهری درست شده است و هر گونه کپی برداری پیگرد قانونی دارد </p>
+                                <a href="tel:09332214727" class="call-me"> تماس با من </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row ">
+
+                        <div class="col-12 mt-4 mt-md-0">
+
+                            <div class="row mt-4">
+                                <div class="about">
+                                    <h2> درباره <b> من </b> </h2>
+                                    <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                        گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و
+                                        برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای
+                                        کاربردی می باشد.
+                                    </p>
+                                </div>
+
+                                <h2 class="mt-4"> اطلاعات <b> پایه </b> </h2>
+                                <div class="col-12 col-md-6 about">
+                                    <ul>
+                                        <li>
+                                            تاریخ تولد: <span> 1388/03/08 </span>
+                                        </li>
+                                        <li>
+                                            شماره تماس: <span> 09332214727 </span>
+                                        </li>
+                                        <li>
+                                            محل سکونت: <span> روستا پایین ده</span>
+                                        </li>
+                                        <li>
+                                            ایمیل: <span> pocom3am@gmail.com</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="col-12 col-md-6 about">
+                                    <ul>
+                                        <li>
+                                            مدرک تحصیلی: <span> در حال تحصیل</span>
+                                        </li>
+                                        <li>
+                                            وضعیت تاهل: <span> مجرد </span>
+                                        </li>
+                                        <li>
+                                            وضعیت: <span> آماده </span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="row mt-4">
+
+                                    <div class="col-6 col-md about-number">
+                                        <div class="d-flex div-about-number">
+                                            <div>
+                                                <i class="fa-solid fa-list-check"></i>
+                                            </div>
+                                            <div>
+                                                <span class="counter"> 0 </span>
+                                            </div>
+                                        </div>
+                                        <p> پروژه های انجام شده </p>
+                                    </div>
+
+                                    <div class="col-6 col-md about-number">
+                                        <div class="d-flex div-about-number">
+                                            <div>
+                                                </i><i class="fa-solid fa-user-group"></i>
+                                            </div>
+                                            <div>
+                                                <span class="counter"> 0 </span>
+                                            </div>
+                                        </div>
+                                        <p> مشتریان راضی </p>
+                                    </div>
+
+                                    <div class="col-6 col-md about-number">
+                                        <div class="d-flex div-about-number">
+                                            <div>
+                                                <i class="fa-solid fa-medal"></i>
+                                            </div>
+                                            <div>
+                                                <span class="counter"> 0 </span>
+                                            </div>
+                                        </div>
+                                        <p> جوایز دریافت شده </p>
+                                    </div>
+
+                                    <div class="col-6 col-md about-number">
+                                        <div class="d-flex div-about-number">
+                                            <div>
+                                                <i class="fa-solid fa-sitemap"></i>
+                                            </div>
+                                            <div>
+                                                <span class="counter"> 0 </span>
+                                            </div>
+                                        </div>
+                                        <p> دامنه های بنام </p>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!--my resume / رزومه من-->
+                <div class="my-resume page-child" id="resume">
+
+                    <div class="row">
+
+                        <div class="col-12 col-md-6">
+                            <h2> سوابق <b>تحصیلی</b> </h2>
+
+                            <div class="div-resume mt-3">
+                                <h3> مدرک دیپلم </h3>
+                                <span> 1404_1405 </span>
+                                <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                    گرافیک است. </p>
+                            </div>
+                            <div class="div-resume mt-3">
+                                <h3> مدرک برنامه نویسی </h3>
+                                <span> 1404_1405 </span>
+                                <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                    گرافیک است. </p>
+                            </div>
+                            <div class="div-resume mt-3">
+                                <h3> مدرک افتخاری </h3>
+                                <span> 1404_1405 </span>
+                                <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                    گرافیک است. </p>
+                            </div>
+
+                        </div>
+
+                        <div class="col-12 col-md-6 mt-3 mt-md-0">
+                            <h2> سوابق <b>شغلی</b> </h2>
+
+                            <div class="div-resume mt-3">
+                                <h3> برنامه نویسی </h3>
+                                <span> 1404_1405 </span>
+                                <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                    گرافیک است. </p>
+                            </div>
+                            <div class="div-resume mt-3">
+                                <h3> سئو </h3>
+                                <span> 1404_1405 </span>
+                                <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                    گرافیک است. </p>
+                            </div>
+                            <div class="div-resume mt-3">
+                                <h3> طراحی گرافیک </h3>
+                                <span> 1404_1405 </span>
+                                <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                    گرافیک است. </p>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="row mt-5">
+
+                        <div class="col-12 col-md-6 Skill">
+                            <h2> مهارت های <b>طراحی</b> </h2>
+
+                            <h6 class="mt-3"> طراحی سایت </h6>
+                            <span class="Rtl-Ltr"> ۹۰% </span>
+                            <div class="div-meter">
+                                <div style="width: 90%;"> </div>
+                            </div>
+
+                            <h6 class="mt-3"> طراحی گرافیک </h6>
+                            <span class="Rtl-Ltr"> ۹۵% </span>
+                            <div class="div-meter">
+                                <div style="width: 95%;"> </div>
+                            </div>
+
+                            <h6 class="mt-3"> طراحی چاپ </h6>
+                            <span class="Rtl-Ltr"> ۸۰% </span>
+                            <div class="div-meter">
+                                <div style="width: 80%;"> </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-12 col-md-6 Skill mt-5 mt-md-0">
+                            <h2> مهارت های <b>برنامه نویسی</b> </h2>
+
+                            <h6 class="mt-3"> HTML - CSS </h6>
+                            <span class="Rtl-Ltr"> ۹۵% </span>
+                            <div class="div-meter">
+                                <div style="width: 95%;"> </div>
+                            </div>
+
+                            <h6 class="mt-3"> javaScript </h6>
+                            <span class="Rtl-Ltr"> ۹۰% </span>
+                            <div class="div-meter">
+                                <div style="width: 90%;"> </div>
+                            </div>
+
+                            <h6 class="mt-3"> PHP </h6>
+                            <span class="Rtl-Ltr"> ۸۵% </span>
+                            <div class="div-meter">
+                                <div style="width: 85%;"> </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!--service / خدمات-->
+                <div class="service page-child" id="service">
+
+                    <div class="row">
+
+                        <h2> خدمات <b>من</b> </h2>
+                        <div class="col-12 col-md-6">
+
+                            <div class="div-service mt-3">
+                                <div class="row">
+                                    <div class="col-3 text-center">
+                                        <img src="photo/icon/icon-1.png" class="mw-100">
+                                    </div>
+                                    <div class="col-9 p-0">
+                                        <h3> برنامه نویسی </h3>
+                                        <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از
+                                            طراحان گرافیک است. </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="div-service mt-3">
+                                <div class="row">
+                                    <div class="col-3 text-center">
+                                        <img src="photo/icon/icon-3.png" class="mw-100">
+                                    </div>
+                                    <div class="col-9 p-0">
+                                        <h3> طراحی سایت </h3>
+                                        <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از
+                                            طراحان گرافیک است. </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-12 col-md-6">
+
+                            <div class="div-service mt-3">
+                                <div class="row">
+                                    <div class="col-3 text-center">
+                                        <img src="photo/icon/icon-4.png" class="mw-100">
+                                    </div>
+                                    <div class="col-9 p-0">
+                                        <h3> طراحی گرافیک </h3>
+                                        <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از
+                                            طراحان گرافیک است. </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="div-service mt-3">
+                                <div class="row">
+                                    <div class="col-3 text-center">
+                                        <img src="photo/icon/icon-2.png" class="mw-100">
+                                    </div>
+                                    <div class="col-9 p-0">
+                                        <h3> عکاسی </h3>
+                                        <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از
+                                            طراحان گرافیک است. </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row Customer mt-5 mw-100">
+                        <h2> برخی از <b>مشتریان</b> </h2>
+                        <div class="col-6 col-md-2">
+                            <img src="photo/users/user1.jpg" alt="logo">
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <img src="photo/users/user2.jpg" alt="logo">
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <img src="photo/users/user3.jpg" alt="logo">
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <img src="photo/users/user4.jpg" alt="logo">
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <img src="photo/users/user1.jpg" alt="logo">
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <img src="photo/users/user3.jpg" alt="logo">
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
+                        <h2> دیدگاه <b>مشتریان</b> </h2>
+                        <div class="col-12 col-md-6 mt-5">
+
+                            <div class="div-opinion mt-3">
+                                <div class="div-suer-photo">
+                                    <img src="photo/users/user1.jpg">
+                                    <span> محمد آزادی </span>
+                                </div>
+                                <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                    گرافیک است. </p>
+                            </div>
+
+                        </div>
+
+                        <div class="col-12 col-md-6 mt-5">
+
+                            <div class="div-opinion mt-3">
+                                <div class="div-suer-photo">
+                                    <img src="photo/users/user2.jpg">
+                                    <span> امیرحسین صادقی </span>
+                                </div>
+                                <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                    گرافیک است. </p>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-12 col-md-6 mt-5">
+
+                            <div class="div-opinion mt-3">
+                                <div class="div-suer-photo">
+                                    <img src="photo/users/user3.jpg">
+                                    <span> رضا رشیدی </span>
+                                </div>
+                                <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                    گرافیک است. </p>
+                            </div>
+
+                        </div>
+
+                        <div class="col-12 col-md-6 mt-5">
+
+                            <div class="div-opinion mt-3">
+                                <div class="div-suer-photo">
+                                    <img src="photo/users/user4.jpg">
+                                    <span> سعید نقیبی </span>
+                                </div>
+                                <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                    گرافیک است. </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!--project / نمونه کارها-->
+                <div class="project page-child" id="project">
+
+                    <h2> نمونه <b>کارها</b> </h2>
+                    <p> ما در اینجا به برسی چندین تا از نمونه کار های بنده می پردازیم ... </p>
+                    <div class="row mt-4 mw-100 m-auto">
+
+                        <div class="col-12 col-md project-div m-auto mb-3 m-md-2" data-bs-toggle="modal"
+                            data-bs-target="#exampleModal-programmer">
+                            <img src="photo/progect/programmer/programmer-1.jpg" class="mw-100" alt="project">
+                            <div></div>
+                            <span> برنامه نویسی </span>
+                            <p> نام پروژه : ... </p>
+                        </div>
+                        <div class="col-12 col-md project-div m-auto mb-3 m-md-2" data-bs-toggle="modal"
+                            data-bs-target="#exampleModal-programmer">
+                            <img src="photo/progect/programmer/programmer-1.jpg" class="mw-100" alt="project">
+                            <div></div>
+                            <span> برنامه نویسی </span>
+                            <p> نام پروژه : ... </p>
+                        </div>
+                        <div class="col-12 col-md project-div m-auto mb-3 m-md-2" data-bs-toggle="modal"
+                            data-bs-target="#exampleModal-programmer">
+                            <img src="photo/progect/programmer/programmer-1.jpg" class="mw-100" alt="project">
+                            <div></div>
+                            <span> برنامه نویسی </span>
+                            <p> نام پروژه : ... </p>
+                        </div>
+
+                    </div>
+
+                    <div class="row mw-100 m-auto">
+
+                        <div class="col-12 col-md project-div m-auto mb-3 m-md-2" data-bs-toggle="modal"
+                            data-bs-target="#exampleModal-site">
+                            <img src="photo/progect/design%20website/design-website.jpg" class="mw-100" alt="project">
+                            <div></div>
+                            <span> طراحی سایت </span>
+                            <p> نام پروژه : ... </p>
+                        </div>
+                        <div class="col-12 col-md project-div m-auto mb-3 m-md-2" data-bs-toggle="modal"
+                            data-bs-target="#exampleModal-site">
+                            <img src="photo/progect/design%20website/design-website.jpg" class="mw-100" alt="project">
+                            <div></div>
+                            <span> طراحی سایت </span>
+                            <p> نام پروژه : ... </p>
+                        </div>
+                        <div class="col-12 col-md project-div m-auto mb-3 m-md-2" data-bs-toggle="modal"
+                            data-bs-target="#exampleModal-site">
+                            <img src="photo/progect/design%20website/design-website.jpg" class="mw-100" alt="project">
+                            <div></div>
+                            <span> طراحی سایت </span>
+                            <p> نام پروژه : ... </p>
+                        </div>
+
+                    </div>
+
+                    <div class="row mw-100 m-auto">
+
+                        <div class="col-12 col-md project-div m-auto mb-3 m-md-2" data-bs-toggle="modal"
+                            data-bs-target="#exampleModal-graphic">
+                            <img src="photo/progect/graphic/graphic.jpg" class="mw-100" alt="project">
+                            <div></div>
+                            <span> طراحی گرافیک </span>
+                            <p> نام پروژه : ... </p>
+                        </div>
+                        <div class="col-12 col-md project-div m-auto mb-3 m-md-2" data-bs-toggle="modal"
+                            data-bs-target="#exampleModal-graphic">
+                            <img src="photo/progect/graphic/graphic.jpg" class="mw-100" alt="project">
+                            <div></div>
+                            <span> طراحی گرافیک </span>
+                            <p> نام پروژه : ... </p>
+                        </div>
+                        <div class="col-12 col-md project-div m-auto mb-3 m-md-2" data-bs-toggle="modal"
+                            data-bs-target="#exampleModal-graphic">
+                            <img src="photo/progect/graphic/graphic.jpg" class="mw-100" alt="project">
+                            <div></div>
+                            <span> طراحی گرافیک </span>
+                            <p> نام پروژه : ... </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Modal-programmer -->
+                    <div class="modal fade" id="exampleModal-programmer" tabindex="-1"
+                        aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-xl">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="exampleModalLabel">نام پروژه : ...</h1>
+                                    <button type="button" class="btn-close m-0" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col-12 col-md-5">
+                                            <img src="photo/progect/programmer/programmer-1.jpg" class="mw-100"
+                                                alt="project">
+                                        </div>
+                                        <div class="col-12 col-lg-7">
+                                            <h3 class="mt-3 mt-md-0"> توضیحات <b>پروژه</b> </h3>
+                                            <ul>
+                                                <li class="mt-4"> نام نویسنده: <span> امیرحسین جواهری</span> </li>
+                                                <li class="mt-3"> تاریخ شروع پروژه: <span> 1404_1405 </span> </li>
+                                                <li class="mt-3"> تاریخ اتمام پروژه: <span> 1404_1405۱۴۰۲/۵/۲۸ </span> </li>
+                                                <li class="mt-3"> لینک پروژه: <span> <a href="#"> www.example.com </a>
+                                                    </span> </li>
+                                                <li class="mt-3"> توضیحات تکمیلی: <span> لورم ایپسوم متن ساختگی با تولید
+                                                        سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.
+                                                        چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم
+                                                        است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با
+                                                        هدف بهبود ابزارهای کاربردی می باشد. کتابهای زیادی در شصت و سه
+                                                        درصد گذشته، حال و آینده شناخت فراوان جامعه و متخصصان را می طلبد
+                                                        تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی
+                                                        الخصوص طراحان خلاقی و فرهنگ پیشرو در زبان فارسی ایجاد کرد.
+                                                    </span> </li>
+                                                <button class="mt-5"> تماس با ما </button>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">بستن</button>
+                                    <a href="#"><button type="button">اشتراک گذاری</button></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal-site -->
+                    <div class="modal fade" id="exampleModal-site" tabindex="-1" aria-labelledby="exampleModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-xl">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="exampleModalLabel">نام پروژه : ...</h1>
+                                    <button type="button" class="btn-close m-0" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col-12 col-md-5">
+                                            <img src="photo/progect/design%20website/design-website.jpg" class="mw-100"
+                                                alt="project">
+                                        </div>
+                                        <div class="col-12 col-lg-7">
+                                            <h3 class="mt-3 mt-md-0"> توضیحات <b>پروژه</b> </h3>
+                                            <ul>
+                                                <li class="mt-4"> نام طراح: <span>امیرحسین جواهری</span> </li>
+                                                <li class="mt-3"> تاریخ شروع پروژه: <span> 1404_1405 </span> </li>
+                                                <li class="mt-3"> تاریخ اتمام پروژه: <span> 1404_1405 </span> </li>
+                                                <li class="mt-3"> لینک پروژه: <span> <a href="#"> www.site.com </a>
+                                                    </span> </li>
+                                                <li class="mt-3"> توضیحات تکمیلی: <span> لورم ایپسوم متن ساختگی با تولید
+                                                        سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.
+                                                        چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم
+                                                        است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با
+                                                        هدف بهبود ابزارهای کاربردی می باشد. کتابهای زیادی در شصت و سه
+                                                        درصد گذشته، حال و آینده شناخت فراوان جامعه و متخصصان را می طلبد
+                                                        تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی
+                                                        الخصوص طراحان خلاقی و فرهنگ پیشرو در زبان فارسی ایجاد کرد.
+                                                    </span> </li>
+                                                <button class="mt-5"> تماس با ما </button>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">بستن</button>
+                                    <a href="#"><button type="button">اشتراک گذاری</button></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal-graphic -->
+                    <div class="modal fade" id="exampleModal-graphic" tabindex="-1" aria-labelledby="exampleModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-xl">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="exampleModalLabel">نام پروژه : ...</h1>
+                                    <button type="button" class="btn-close m-0" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col-12 col-md-5">
+                                            <img src="photo/progect/graphic/graphic.jpg" class="mw-100" alt="project">
+                                        </div>
+                                        <div class="col-12 col-lg-7">
+                                            <h3 class="mt-3 mt-md-0"> توضیحات <b>پروژه</b> </h3>
+                                            <ul>
+                                                <li class="mt-4"> نام طراح: <span> امیرحسین جواهری</span> </li>
+                                                <li class="mt-3"> تاریخ شروع پروژه: <span> 1404_1405 </span> </li>
+                                                <li class="mt-3"> تاریخ اتمام پروژه: <span> 1404_1405 </span> </li>
+                                                <li class="mt-3"> لینک پروژه: <span> <a href="#"> www.site.com </a>
+                                                    </span> </li>
+                                                <li class="mt-3"> توضیحات تکمیلی: <span> لورم ایپسوم متن ساختگی با تولید
+                                                        سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.
+                                                        چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم
+                                                        است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با
+                                                        هدف بهبود ابزارهای کاربردی می باشد. کتابهای زیادی در شصت و سه
+                                                        درصد گذشته، حال و آینده شناخت فراوان جامعه و متخصصان را می طلبد
+                                                        تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی
+                                                        الخصوص طراحان خلاقی و فرهنگ پیشرو در زبان فارسی ایجاد کرد.
+                                                    </span> </li>
+                                                <button class="mt-5"> تماس با ما </button>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">بستن</button>
+                                    <a href="#"><button type="button">اشتراک گذاری</button></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+                <!--blog / مقالات-->
+                <div class="blog page-child" id="blog">
+
+                    <h2> مقالات <b>سایت</b> </h2>
+                    <p> برای آگاهی بیشتر و دریافت اطلاعات در مورد برنامه نویسی به مقالات سایت ما مراجعه کنید ... </p>
+                    <div class="row mt-4 mw-100 m-auto">
+
+                        <div class="col-12 col-md blog-div mb-3 m-md-2">
+                            <div class="div-content">
+                                <a href="blog.html"> <img src="photo/blog/blog-1.jpg" class="mw-100" alt="blog"> </a>
+                                <span class="date"> ۲۸ آذر </span>
+                                <div>
+                                    <a href="blog.html">
+                                        <h3> سئو چیست؟ </h3>
+                                    </a>
+                                    <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                        گرافیک است. </p>
+                                    <span> بدون دیدگاه </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md blog-div mb-3 m-md-2">
+                            <div class="div-content">
+                                <a href="blog.html"> <img src="photo/blog/blog-1.jpg" class="mw-100" alt="blog"> </a>
+                                <span class="date"> ۲۸ آذر </span>
+                                <div>
+                                    <a href="blog.html">
+                                        <h3> انواع هوش مصنوعی </h3>
+                                    </a>
+                                    <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                        گرافیک است. </p>
+                                    <span> بدون دیدگاه </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md blog-div mb-3 m-md-2">
+                            <div class="div-content">
+                                <a href="blog.html"> <img src="photo/blog/blog-1.jpg" class="mw-100" alt="blog"> </a>
+                                <span class="date"> ۲۸ آذر </span>
+                                <div>
+                                    <a href="blog.html">
+                                        <h3> سئو سایت چقدر طول میکشد؟ </h3>
+                                    </a>
+                                    <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                        گرافیک است. </p>
+                                    <span> بدون دیدگاه </span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row mw-100 m-auto">
+
+                        <div class="col-12 col-md blog-div mb-3 m-md-2">
+                            <div class="div-content">
+                                <a href="blog.html"> <img src="photo/blog/blog-2.jpg" class="mw-100" alt="blog"> </a>
+                                <span class="date"> ۲۸ آذر </span>
+                                <div>
+                                    <a href="blog.html">
+                                        <h3> همه چیز درباره بازاریابی محتوا </h3>
+                                    </a>
+                                    <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                        گرافیک است. </p>
+                                    <span> بدون دیدگاه </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md blog-div mb-3 m-md-2">
+                            <div class="div-content">
+                                <a href="blog.html"> <img src="photo/blog/blog-2.jpg" class="mw-100" alt="blog"> </a>
+                                <span class="date"> ۲۸ آذر </span>
+                                <div>
+                                    <a href="blog.html">
+                                        <h3> معرفی ابزارک های فتوشاپ </h3>
+                                    </a>
+                                    <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                        گرافیک است. </p>
+                                    <span> بدون دیدگاه </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md blog-div mb-3 m-md-2">
+                            <div class="div-content">
+                                <a href="blog.html"> <img src="photo/blog/blog-2.jpg" class="mw-100" alt="blog"> </a>
+                                <span class="date"> ۲۸ آذر </span>
+                                <div>
+                                    <a href="blog.html">
+                                        <h3> آموزش نصب کورل </h3>
+                                    </a>
+                                    <p> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان
+                                        گرافیک است. </p>
+                                    <span> بدون دیدگاه </span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- call / تماس با ما -->
+                <div class="call page-child" id="call">
+                    <div class="row">
+                        <h2> تماس <b> با من </b> </h2>
+
+                        <div class="col-12 col-md-6 div-call-form mt-2">
+                            <form>
+                                <input type="text" placeholder="نام و نام خانوادگی">
+                                <br>
+                                <input type="number" placeholder="شماره تماس">
+                                <br>
+                                <textarea> با سلام و خسته نباشید... </textarea>
+                        </div>
+
+                        <div class="col-12 col-md-6 mt-2 div-call-list">
+                            <ul>
+                                <li>
+                                    شماره تماس: <span> 09332214727 </span>
+                                </li>
+                                <li>
+                                    محل سکونت: <span> روستا پایین ده</span>
+                                </li>
+                                <li>
+                                    ایمیل: <span> info@example.com </span>
+                                </li>
+                                <li>
+                                    وب سایت: <span> www.example.com </span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <div class="row mt-2 div-blog-submit">
+                        <div class="col">
+                            <button type="submit"> ارسال پیغام </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!----sidebar-mobile / سایدبار---->
+    <div class="sidebar sidebar-mobile p-0 d-md-none">
+        <div class="div-sidebar-mobile">
+
+            <!--img / عکس-->
+            <div class="img-div mb-3">
+                <img src="photo/user.jpg" width="100%">
+            </div>
+
+            <!--navbar / نوار ناوبری-->
+            <div class="navbar-div mb-3">
+                <ul>
+
+                    <div class="d-flex div-menu active-menu" onclick="activePage('#about')">
+                        <i class="fa fa-user"></i>
+                        <li> درباره من </li>
+                    </div>
+
+                    <div class="d-flex div-menu" onclick="activePage('#resume')">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <li> رزومه من </li>
+                    </div>
+
+                    <div class="d-flex div-menu" onclick="activePage('#service')">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <li> خدمات </li>
+                    </div>
+
+                    <div class="d-flex div-menu" onclick="activePage('#project')">
+                        <i class="fa-solid fa-cubes-stacked"></i>
+                        <li> نمونه کارها </li>
+                    </div>
+
+                    <div class="d-flex div-menu" onclick="activePage('#blog')">
+                        <i class="fa-solid fa-file-pen"></i>
+                        <li> وبلاگ </li>
+                    </div>
+
+                    <div class="d-flex first-child-li div-menu" onclick="activePage('#call')">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <li> تماس با من </li>
+                    </div>
+
+                </ul>
+            </div>
+
+            <!----setting / تنظیمات---->
+            <div class="setting-div">
+
+                <ul>
+                    <div class="accordion accordion-flush" id="accordionFlushExample">
+                        <div class="d-flex collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#flush-collapseOne">
+                            <div>
+                                <i class="fa fa-gear"></i>
+                            </div>
+                            <li> تنظیمات </li>
+                            <i class="fa-solid fa-angle-down down-up-d"></i>
+                        </div>
+                    </div>
+
+                    <!--color / رنگ-->
+                    <div id="flush-collapseOne" class="accordion-collapse collapse"
+                        data-bs-parent="#accordionFlushExample">
+                        <div class="d-flex accordion-body div-color">
+                            <li>
+                                <p> رنگ </p>
+                                <button class="button-color-style orange" value="orange"> </button>
+                                <button class="button-color-style pink" value="pink"> </button>
+                                <button class="button-color-style purple" value="purple"> </button>
+                                <button class="button-color-style gold" value="gold"> </button>
+                                <button class="button-color-style brown" value="brown"> </button>
+                                <button class="button-color-style red" value="red"> </button>
+                                <button class="button-color-style blue" value="blue"> </button>
+                                <button class="button-color-style green" value="green"> </button>
+                            </li>
+                        </div>
+
+                        <div class="d-flex accordion-body div-color">
+                            <li>
+                                <p> تنظیم دستی رنگ </p>
+                                <div class="d-flex mt-2 div-custom-color">
+                                    <p> رنگ اصلی </p>
+                                    <input type="color" oninput="getColorCodeOne(this.value)" class="custom-color">
+                                </div>
+                                <div class="d-flex mt-2 div-custom-color">
+                                    <p> رنگ فرعی </p>
+                                    <input type="color" oninput="getColorCodeTwo(this.value)" class="custom-color">
+                                </div>
+                            </li>
+                        </div>
+
+                        <!--font / فونت-->
+                        <div class="accordion-body div-color">
+                            <div class="dropdown">
+                                <button class="btn btn-secondary dropdown-toggle" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    انتخاب فونت
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><button class="dropdown-item" value="vazir" style="font-family: 'Vazir';"> وزیر
+                                        </button></li>
+                                    <li><button class="dropdown-item" value="IranSans" style="font-family: 'IranSans';">
+                                            ایران سنس </button></li>
+                                    <li><button class="dropdown-item" value="Shabnam" style="font-family: 'Shabnam';">
+                                            شبنم </button></li>
+                                    <li><button class="dropdown-item" value="Sahel" style="font-family: 'Sahel';"> ساحل
+                                        </button></li>
+                                    <li><button class="dropdown-item" value="yekan" style="font-family: 'Yekan';"> یکان
+                                        </button></li>
+                                    <li><button class="dropdown-item" value="Tanha" style="font-family: 'Tanha';"> تنها
+                                        </button></li>
+                                </ul>
+                            </div>
+
+                        </div>
+
+                        <!--RTL - right / راست چین - شب و روز-->
+                        <div class="mt-3 accordion-body">
+                            <li>
+                                <div class="d-flex">
+                                    <div class="p-1 div-night">
+                                        <i class="fa fa-adjust night"></i>
+                                    </div>
+
+                                    <div class="p-1">
+                                        <button class="RTL-E"> LTR </button>
+                                    </div>
+                                </div>
+                            </li>
+                        </div>
+
+                    </div>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <!--btn menu / دکمه منو-->
+    <div class="div-button-sidebar d-md-none">
+        <button class="button-sidebar"> <i class="fa-solid fa-bars"></i> </button>
+    </div>
+
+</body>
+
+
+<!--bootstrap js-->
+<script src="bootstrap-5.3.2/js/bootstrap.bundle.min.js"></script>
+<!--fontawesome js-->
+<script src="fontawesome/js/all.min.js"></script>
+<!--script-->
+<script src="script.js">
+    /* RTL - راستچین و چپ چین */
+let bodyDir = document.querySelector('body')
+let dirctionItem = document.querySelectorAll(".Rtl-Ltr");
+let buttonSidebar = document.querySelector('.button-sidebar')
+let sidebarMobile = document.querySelector('.sidebar-mobile')
+
+function bodyDirection() {
+
+    if (bodyDir.dir == "rtl") {
+
+        dirctionItem.forEach(function (Item) {
+            Item.classList.remove("text-end")
+            buttonSidebar.classList.remove('div-button-sidebar-active')
+            sidebarMobile.classList.remove('sidebar-mobileLtr')
+        })
+    } else {
+
+        dirctionItem.forEach(function (Item) {
+            Item.classList.add("text-end")
+            buttonSidebar.classList.add('div-button-sidebar-active')
+            sidebarMobile.classList.add('sidebar-mobileLtr')
+        })
+    }
+
+}
+bodyDirection()
+
+
+
+let buttomRTL = document.querySelectorAll(".RTL-E")
+buttomRTL.forEach(function (dir) {
+
+    dir.addEventListener('click', function () {
+        if (bodyDir.dir == 'rtl') {
+            bodyDir.dir = 'ltr'
+            dir.innerHTML = 'RTL'
+        } else {
+            bodyDir.dir = 'rtl'
+            dir.innerHTML = 'LTR'
+        }
+        bodyDirection()
+    })
+})
+
+
+
+/* change page - تعقیر صفحات */
+let pageAll = document.querySelectorAll(".page-child")
+let divMenu = document.querySelectorAll(".div-menu")
+
+function activePage(page) {
+
+    let pages = document.querySelector(page)
+
+    pageAll.forEach(function (onePage) {
+
+        onePage.classList.remove("active")
+        onePage.style.display = 'none'
+
+        if (onePage.id == pages.id) {
+            onePage.style.display = 'block'
+
+            setTimeout(function () {
+                onePage.classList.add("active")
+            }, 100);
+        }
+
+    })
+}
+
+divMenu.forEach(function (list) {
+
+    list.addEventListener('click', function () {
+
+        divMenu.forEach(function (listTow) {
+            listTow.classList.remove("active-menu")
+        })
+
+        this.classList.add("active-menu")
+    })
+
+})
+
+
+
+/* change font - تعقیر فونت */
+let root = document.documentElement;
+let selecorFont = document.querySelectorAll(".dropdown-item")
+
+selecorFont.forEach(function (selector) {
+
+    selector.addEventListener('click', function () {
+        let optionValue = selector.value
+
+        if (optionValue == 'vazir') {
+            root.style.setProperty('--font', 'Vazir')
+        }
+        else if (optionValue == 'yekan') {
+            root.style.setProperty('--font', 'Yekan')
+        }
+        else if (optionValue == 'IranSans') {
+            root.style.setProperty('--font', 'IranSans')
+        }
+        else if (optionValue == 'Tanha') {
+            root.style.setProperty('--font', 'Tanha')
+        }
+        else if (optionValue == 'Shabnam') {
+            root.style.setProperty('--font', 'Shabnam')
+        }
+        else if (optionValue == 'Sahel') {
+            root.style.setProperty('--font', 'Sahel')
+        }
+    })
+
+})
+
+
+
+/* night - تاریک و روشن */
+let night = document.querySelectorAll(".div-night")
+toggle = true
+
+night.forEach(function (dark) {
+    dark.addEventListener("click", function () {
+        if (toggle) {
+            root.style.setProperty('--bg-body', '#1A1A1A')
+            root.style.setProperty('--bg-div', '#000')
+            root.style.setProperty('--text-color', '#fff')
+            toggle = false
+        } else {
+            root.style.setProperty('--bg-body', '#f2f2f2')
+            root.style.setProperty('--bg-div', '#fff')
+            root.style.setProperty('--text-color', '#000')
+            toggle = true
+
+        }
+    })
+})
+
+
+
+/* change color - تغییر رنگ */
+let divColor = document.querySelectorAll('.div-color')
+
+divColor.forEach(function (changeColor) {
+
+    changeColor.addEventListener('click', function (event) {
+
+        if (event.target.value == "orange") {
+            root.style.setProperty('--one-color', '#FFCC00')
+            root.style.setProperty('--tow-color', '#000')
+        } else if (event.target.value == "pink") {
+            root.style.setProperty('--one-color', '#FF9999')
+            root.style.setProperty('--tow-color', '#000')
+        } else if (event.target.value == "purple") {
+            root.style.setProperty('--one-color', '#CC3399')
+            root.style.setProperty('--tow-color', '#fff')
+        } else if (event.target.value == "gold") {
+            root.style.setProperty('--one-color', '#F2BE5B')
+            root.style.setProperty('--tow-color', '#000')
+        } else if (event.target.value == "brown") {
+            root.style.setProperty('--one-color', '#996633')
+            root.style.setProperty('--tow-color', '#fff')
+        } else if (event.target.value == "red") {
+            root.style.setProperty('--one-color', '#FF0000')
+            root.style.setProperty('--tow-color', '#fff')
+        } else if (event.target.value == "blue") {
+            root.style.setProperty('--one-color', '#00CCFF')
+            root.style.setProperty('--tow-color', '#fff')
+        } else if (event.target.value == "green") {
+            root.style.setProperty('--one-color', '#33CC66')
+            root.style.setProperty('--tow-color', '#fff')
+        }
+
+    })
+
+})
+
+function getColorCodeOne(valueColor) {
+    console.log(valueColor)
+    root.style.setProperty('--one-color', valueColor)
+}
+function getColorCodeTwo(valueColor) {
+    console.log(valueColor)
+    root.style.setProperty('--tow-color', valueColor)
+}
+
+
+
+/* sidebar Mobile - سایدبار موبایل */
+let toggleSidebar = true
+
+buttonSidebar.addEventListener('click', function () {
+
+    if (toggleSidebar) {
+        document.querySelector('section').style.opacity = 0.4
+        toggleSidebar = false
+    } else {
+        document.querySelector('section').style.opacity = 1
+        toggleSidebar = true
+    }
+
+    sidebarMobile.classList.toggle('active-sidebar')
+
+})
+
+document.querySelector('section').addEventListener('click', function () {
+    sidebarMobile.classList.remove('active-sidebar')
+    document.querySelector('section').style.opacity = 1
+    toggleSidebar = true
+})
+
+
+
+/* type text - تایپ متن */
+
+document.addEventListener('DOMContentLoaded', function () {
+    const typingTextElementP = document.getElementById('typing-text-p');
+    const textP = typingTextElementP.innerHTML; // متن خود را ویرایش کنید
+    let indexP = 0;
+
+    function typep() {
+        typingTextElementP.textContent = textP.slice(0, indexP++);
+        if (indexP <= textP.length) {
+            setTimeout(typep, 50); // زمان تاخیر بین هر حرف (میلی‌ثانیه)
+        }
+    }
+
+    typep();
+});
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const fixedWord = "من یک ";
+    const variableWords = ["برنامه نویس", "گرافیست", "طراح سایت"]; // کلمات متغیر را اینجا قرار دهید
+    const typingTextElement = document.getElementById('typing-text');
+    const fixedWordElement = document.getElementById('fixed-word');
+    let wordIndex = 0;
+    let charIndex = 0;
+
+    function type() {
+        const currentWord = variableWords[wordIndex];
+        typingTextElement.textContent = fixedWord + currentWord.slice(0, charIndex++);
+        if (charIndex <= currentWord.length) {
+            setTimeout(type, 100); // زمان تاخیر بین هر حرف (میلی‌ثانیه)
+        } else {
+            setTimeout(erase, 500); // زمان تاخیر قبل از حذف متن (میلی‌ثانیه)
+        }
+    }
+
+    function erase() {
+        const currentWord = variableWords[wordIndex];
+        typingTextElement.textContent = fixedWord + currentWord.slice(0, charIndex--);
+        if (charIndex >= 0) {
+            setTimeout(erase, 50); // زمان تاخیر بین هر حرف حذف شده (میلی‌ثانیه)
+        } else {
+            charIndex = 0;
+            wordIndex = (wordIndex + 1) % variableWords.length; // استفاده از باقی‌مانده تا تغییر کلمه به صورت حلقه‌ای
+            setTimeout(type, 500); // زمان تاخیر بین حلقه‌ها (میلی‌ثانیه)
+        }
+    }
+
+    type();
+});
+
+</script>
+
+
+
+<!-- Mirrored from istgahedandan.ir/rahmani/ by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 08 Dec 2023 18:00:33 GMT -->
+</html>
